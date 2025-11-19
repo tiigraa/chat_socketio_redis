@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="user-info">
+                <h2 id="username-display">Username</h2>
+                <div class="online-indicator"></div>
+            </div>
+            
+            <div class="chats-section">
+                <h3>Чаты</h3>
+                <div class="chat-type-buttons">
+                    <button id="private-chat-btn">Приватные</button>
+                    <button id="room-chat-btn">Комнаты</button>
+                </div>
+                
+                <div id="private-chats" class="chats-list">
+                    <h4>Пользователи</h4>
+                    <div id="users-list"></div>
+                </div>
+                
+                <div id="room-chats" class="chats-list hidden">
+                    <h4>Комнаты</h4>
+                    <div id="rooms-list"></div>
+                    <div class="create-room">
+                        <input type="text" id="new-room-input" placeholder="Название комнаты">
+                        <button id="create-room-btn">Создать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="chat-header">
+                <h3 id="current-chat-name">Выберите чат</h3>
+                <div id="chat-info"></div>
+            </div>
+            
+            <div class="messages-container">
+                <div id="messages-list"></div>
+            </div>
+            
+            <div class="message-input-container hidden">
+                <input type="text" id="message-input" placeholder="Введите сообщение...">
+                <button id="send-message-btn">Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <h2>Вход в чат</h2>
+            <input type="text" id="username-input" placeholder="Введите ваше имя" maxlength="20">
+            <button id="login-btn">Войти</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
